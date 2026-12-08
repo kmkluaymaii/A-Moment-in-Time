@@ -1,242 +1,115 @@
 # A Moment in Time
 
-*An interactive thermal-printing photobooth that captures fleeting moments and offers a little fortune for the journey ahead.*
+*A little memory for the road.*
 
-**By Rawisara Chairat, Lamiah Khan, and Xiaoxi Xu**
+**By Rawisara Chairat, Lamiah Khan, and Xiaoxi Xu**  
+Cornell Tech · Fall 2026
 
-Cornell Tech | Fall 2026
-
-
-
-<!-- Add a photograph of the completed photobooth here. -->
-
-## Table of Contents
-
-- [1. Project Plan](#1-project-plan)
-- [2. Functioning Project](#2-functioning-project)
-- [3. Design Process](#3-design-process)
-- [4. Code and Design Archive](#4-code-and-design-archive)
-- [5. Testing and Demonstration Video](#5-testing-and-demonstration-video)
-- [Reflection](#reflection)
+A nostalgic, interactive photobooth that turns fleeting moments into printed keepsakes, with a little fortune for the journey ahead.
 
 ## 1. Project Plan
 
-### Big Idea
+### Big idea & project pivot
 
-At the end of a semester, we often find ourselves preparing to leave, saying goodbye to friends, and looking forward to whatever comes next. We wanted to create something that would allow people to pause and preserve a little piece of that moment.
+We designed the photobooth for the end of the semester, when students are preparing to go home and say goodbye before winter break. Each session captures three photographs and generates a vintage-inspired thermal ticket with a short fortune and a ticket number.
 
-A Moment in Time is a Raspberry Pi-powered photobooth that combines photography with a vintage railway-ticket aesthetic and fortune telling. Participants press a physical button, pose for three photographs, and receive a monochrome thermal ticket containing their photographs, a fortune, and a unique ticket number. The original color photographs are also stored digitally.
+![Orbit and A Moment in Time concept illustrations](docs/illustrations/concept-evolution.png)
 
-Rather than simply giving someone a photograph, we wanted to give them a little memory for the road.
-
-### Original Concept: Orbit
-
-Our original project was Orbit, an interactive desktop companion. We explored a voice-controlled task list, deadlines and priorities, a focus timer, animated facial expressions, celebratory movement, a camera, a Bluetooth lamp, and a button that users could press when the robot requested attention.
-
-We prototyped the LCD, physical button and other individual components before reconsidering the direction. Orbit was designed for ongoing individual use, while the final showcase offered a chance to create an immediate, shared experience. The photobooth was a better fit for that context and allowed us to reuse the display, button, Raspberry Pi and other hardware. We also moved away from voice interaction, which would be less convenient in a noisy room.
+Our original project, **Orbit**, was a desktop companion with voice-controlled tasks, a focus timer, animated expressions, a camera, a button and a Bluetooth lamp. We pivoted to a photobooth because the showcase called for a shared, immediate experience. The new concept reused Orbit’s hardware, avoided reliance on voice recognition in a noisy room, and gave participants a tangible keepsake.
 
 ### Timeline
 
-| Period | Development milestone |
+| Period | Milestone |
 |---|---|
-| Late November | Orbit concept, LCD experiments, component testing and Raspberry Pi setup |
-| Dec 1–3 | Pivot to photobooth; explore visual identity, printer and enclosure |
-| Dec 4–5 | BLE printing experiments, ticket design, camera workflow and physical interface |
-| Dec 5–6 | Integrate ticket generation, face detection, sound, music and enclosure |
-| Dec 6–7 | Integrated testing, exhibition operation and Bluetooth troubleshooting |
-| Dec 7–8 | Retrieve photographs, organize digital copies and document the project |
+| Late November | Orbit prototyping; LCD, button, camera and audio experiments |
+| Dec 1–3 | Photobooth pivot, visual identity and enclosure concepts |
+| Dec 4–5 | Ticket design, camera workflow and BLE printer testing |
+| Dec 5–6 | Face detection, audio, automatic ticket generation and assembly |
+| Dec 6–8 | Showcase testing, photo distribution and documentation |
 
-### Parts Needed
+### Hardware and software
 
-| Component | Purpose |
+| Component | Role |
 |---|---|
-| Raspberry Pi 5, microSD card and power supply | Main controller and local storage |
-| USB webcam | Camera capture (requested 1280 × 720) |
-| Nokia 5110 PCD8544 LCD | 84 × 48 monochrome interface |
-| SparkFun Qwiic Button | Physical input and red LED feedback |
-| HUIJUTCHEN mini thermal printer (MXW01) | Wireless physical ticket output |
-| Thermal paper | Monochrome keepsakes |
-| USB speaker (Jieli UACDemoV1.0) | Music, countdown and shutter |
-| Jumper wires, breadboard and solder | Electrical prototyping and integration |
-| Small house-shaped enclosure | Physical presentation and component housing |
+| Raspberry Pi 5, microSD, USB-C supply | Main controller and storage |
+| USB 1080p webcam | Photograph capture |
+| Nokia 5110 (PCD8544) | 84 × 48 monochrome interface |
+| SparkFun Qwiic Button | Physical input and LED feedback |
+| HUIJUTCHEN MXW01 thermal printer and paper | Physical tickets |
+| USB speaker | Music, countdown and shutter |
+| House enclosure, jumper wires, solder | Housing and electrical assembly |
 
-### Fall-back Plan
+Software: Python, OpenCV/YuNet, Pillow, Adafruit PCD8544, Qwiic Button, BlueZ/Bleak/FunPrint, Anthropic API, ALSA/FFmpeg, SSH and Tailscale.
 
-| Failure or constraint | Response |
-|---|---|
-| API unavailable or internet disconnected | Select a local fortune instead |
-| Printer fails, runs out of paper or loses power | Preserve original photographs and generated ticket; recover printing manually or distribute digital copies |
-| No face detected | Return to idle after readiness timeout |
-| Audio unsuitable for exhibition | Use silent mode |
-| Campus network prevents ordinary SSH access | Use Tailscale when both devices are connected |
-| Enclosure construction incomplete | Operate as a tabletop prototype |
+### Fallback plan
 
-The key reliability decision was to separate capturing photographs, generating the ticket, and printing. A printer failure should not destroy a participant's memories.
+Local fortunes replace failed API requests. Photos and generated tickets remain on disk if printing fails or paper runs out. Face-detection timeout returns to idle; silent mode supports noisy settings; Tailscale supports remote access. Preview mode and a tabletop prototype allow testing without printing or a finished enclosure.
 
 ## 2. Functioning Project
 
-### Final Experience
+### User experience
 
-The device combines a small house-shaped enclosure, a camera, monochrome screen, illuminated button, speaker and thermal printer. The experience is designed to be self-guided after a single button press.
+![Six illustrated interaction stages: idle, welcome, preview, countdown, fortune generation and ticket](docs/illustrations/user-experience.png)
 
-1. Animated stars and music invite the participant to press the button.
-2. The welcome screen displays `MAKE A LITTLE WISH` and `2026 – 2027` for 2.5 seconds.
-3. The camera preview appears and background music stops.
-4. The participant has an initial two-second positioning period.
-5. YuNet confirms face readiness for approximately two seconds.
-6. A three-second countdown uses the screen, sound and flashing button LED.
-7. A shutter sound and sparkle animation accompany photograph capture.
-8. The participant has time to change poses; the capture sequence repeats until three photographs are saved.
-9. The waiting animation, `THE STARS ARE WRITING BACK...`, appears while a fortune and ticket are generated.
-10. Music resumes; when printing is enabled, the ticket is sent bottom-first to the printer.
-11. The farewell screen concludes the session and the device returns to idle after successful completion.
+One button press starts the experience. The camera waits for a face before the first countdown, captures three photos with audio and LED cues, and generates a ticket. Music pauses during photography and resumes during processing. The system then returns to idle; errors retain the saved images for recovery.
 
-<!-- Add actual interface photographs and a completed ticket here. -->
+### System architecture
 
-### System Architecture
+![Raspberry Pi system architecture](docs/illustrations/system-architecture.png)
 
-```mermaid
-flowchart TD
-    B[Qwiic Button] --> P[Raspberry Pi 5]
-    C[USB Webcam] --> P
-    P --> F[OpenCV and YuNet]
-    F --> P
-    P --> L[Nokia 5110 LCD]
-    P --> S[USB Speaker]
-    P --> G[Pillow Ticket Generator]
-    A[Optional Claude API] --> G
-    H[Local Fortune Fallback] --> G
-    P --> D[Original Color JPEGs]
-    D --> G
-    G --> T[Upright Ticket PNG]
-    T --> R[Rotated Printing PNG]
-    R --> U[FunPrint / BLE]
-    U --> M[Thermal Printer]
-```
+### Application state machine
 
-### Interaction State Machine
+![Photobooth application states](docs/illustrations/state-machine.png)
 
-```mermaid
-flowchart TD
-    I[Idle] -->|Button press| W[Welcome]
-    W --> P[Position and Detect Face]
-    P -->|Ready| C[Countdown]
-    P -->|Timeout| I
-    C --> F[Capture and Flash]
-    F --> Q{Three photos captured?}
-    Q -->|No| N[Next Pose]
-    N --> C
-    Q -->|Yes| G[Generate Fortune and Ticket]
-    G --> T[Print or Preview]
-    T -->|Success| E[Farewell]
-    E --> I
-    T -->|Failure| X[Error / Preserve Files]
-```
+Long-running ticket generation and printing are separated from the interface so waiting animations can continue.
 
-This is a conceptual state diagram, not a literal listing of every state identifier. Long-running ticket generation and printing are separated from interface updates so the waiting animation can remain responsive.
+## 3. Documentation of Design Process
 
-## 3. Design Process
+### Visual identity and ticket design
 
-### 3.1 Visual Identity and Storytelling
+We explored *Next Stop, Home*, *Next Stop, Tomorrow*, *Wish You Were Here*, *Until Next Time* and *Before Tomorrow*. **A Moment in Time** felt less tied to a specific destination, while *a little memory for the road* preserved the journey-home theme.
 
-We wanted the photobooth to feel warm, nostalgic and a little magical. We explored names including *Next Stop, Home*, *Next Stop, Tomorrow*, *Wish You Were Here*, *Until Next Time*, and *Before Tomorrow*. We chose *A Moment in Time* because it expresses the purpose of preserving memories without limiting the experience to a particular destination or holiday. *Next Stop, Home* remained part of the project's identity, while the phrase *a little memory for the road* reinforced the journey theme.
+![Illustrated ticket design inspirations](docs/illustrations/ticket-inspiration.png)
 
-### 3.2 Printer and Ticket Design
+Thermal printing was chosen for its compact size, inexpensive paper and ink-free operation. Its monochrome limitation became part of the aesthetic. We removed the barcode and QR code, refined stars that extended past the border, retained serif typography, added fortunes and ticket numbers, and shortened the layout to conserve paper. Three landscape photos accommodate groups while retaining the classic photo-strip format.
 
-We selected a compact thermal printer rather than an ink-based photo printer because of its size, inexpensive paper and custom-length monochrome output. The lack of color became part of the vintage aesthetic rather than something we tried to hide.
+![Ticket template and illustrative sample](docs/illustrations/ticket-layout.png)
 
-The ticket combines a railway ticket, traditional photo strip, postcard and fortune card. We tried several layouts before settling on three stacked landscape photographs. Landscape framing accommodates groups, while three photographs encourage participants to change poses without consuming excessive paper.
+Pillow composes the ticket from a 384 × 1185 px template. Each photo is 336 × 189 px, with x-offset 24, initial y-offset 200 and 7 px gaps. A subtle fortune-text rotation was explored. The printable copy is rotated 180° for bottom-first output; the digital ticket remains upright.
 
-| Iteration | Decision and reasoning |
-|---|---|
-| QR code and barcode | Removed because they did not serve a necessary function and added clutter |
-| Photo proportions and spacing | Adjusted to preserve group photographs and the preferred vertical arrangement |
-| Decorative stars | Resized to fit within the printable area; simplified ornaments that resembled plus signs |
-| Subtitle | Retained lowercase text for a softer, more personal appearance |
-| Fortune section | Added a dedicated space with slightly angled text |
-| Train and houses | Used to evoke the journey home and the winter season |
-| Ticket length | Reduced excess space to conserve paper |
-| Typography | Retained the preferred vintage serif and italic styling rather than replacing the original design |
-| Ticket number | Added to identify individual sessions and support digital retrieval |
+### LCD, button and camera
 
-<!-- Add actual rejected ticket designs and final ticket design here. -->
+The Nokia 5110 was reused from Orbit. Its low resolution complements the vintage look. We tested it on Arduino, moved to Raspberry Pi SPI, isolated blank-screen issues with pixel tests (bias 4, contrast 40), and corrected the mounted orientation with software rotation. Static instructions replaced shifting animated text; stars remain animated. The button glows at idle and flashes during countdown.
 
-### 3.3 Ticket Composition and Printing Orientation
+Fixed initial timing risked capturing before participants were ready. YuNet face detection instead requires a face for 2 seconds (confidence 0.75, temporary loss tolerance 0.5 s, check interval 0.15 s). The first positioning delay is 2 s, timeout 45 s, countdown 3 s and subsequent pose breaks 2 s. Detection gates only the first photo so later poses can be spontaneous. This is face detection, not identity recognition.
 
-We used a predesigned template (`ticket_frame.png`) rather than drawing the entire layout procedurally. Pillow places photographs and text into the template, preserving the visual identity while allowing dynamic content.
+![Separate LCD preview and saved photograph pipelines](docs/illustrations/image-pipeline.png)
 
-| Layout parameter | Value |
-|---|---:|
-| Ticket size | 384 × 1185 px |
-| Photo size | 336 × 189 px |
-| Photo X offset | 24 px |
-| First photo Y offset | 200 px |
-| Vertical gap | 7 px |
-| Number of photos | 3 |
+The original color images are saved without countdown overlays, and LCD rotation does not affect the saved photos.
 
-The later generator code shared during development used a fortune rotation angle of 1.7 degrees. The exact deployed generator should be treated as the authority for these layout constants.
+### Fortunes and sound
 
-We wanted the ticket to emerge bottom-first. Instead of changing the digital design, we rotate a separate print image by 180 degrees. `fortune_ticket.png` remains upright, while `fortune_ticket_print.png` is printer-oriented.
+The Anthropic API adds short, varied fortunes without sending participant photos. Missing credentials and runtime errors (`ValueError`, `TypeError`) prompted a local text fallback. Example: *Good things take detours.*
 
-### 3.4 LCD and Button
+Synthetic shutter sounds were replaced with a recorded shutter processed using FFmpeg. Three identical countdown cues lead into a louder shutter. We explored the fuller sound of *Little Fortune Teller* and the warmer mood of *Last Train Home*, choosing a refined winter waltz with piano and strings rather than sharp bells. Music pauses during capture to avoid competing with cues; silent mode disables audio.
 
-The Nokia 5110 was originally used for Orbit's facial expressions. We first tested it with an Arduino, then moved to Raspberry Pi SPI control. The 84 × 48 resolution made displaying text and live photographs challenging, but suited the nostalgic aesthetic.
+### Physical enclosure
 
-After soldering, the backlight worked while the image was blank. We isolated the display from the main application and tested full-screen pixel patterns. A bias of 4 and contrast of 40 worked in the isolated test; we explored higher contrast afterward. We also corrected the LCD orientation after it was mounted upside down, without rotating the saved photographs.
+![Four illustrated enclosure concepts](docs/illustrations/enclosure-concepts.png)
 
-We tried animated instruction text, but changing dots and text size made the landing screen visually unstable. The final direction uses static `PRESS TO BEGIN` text with animated stars. The Qwiic button is steadily illuminated in idle, turns off during preparation, and flashes during the countdown. We chose physical input over voice or touch for a simple, recognizable interaction.
+We considered a ticket kiosk, vintage camera and travel bag before choosing a purchased little house for its warm, homeward theme. We explored thin wood and a removable inner mount for paper changes, concealed the uneven LCD bezel, and planned space for camera, printer, Pi and wiring. Jumper-wire prototyping preceded soldering and shared 3.3 V/ground connections. The final mounting mechanism and backlight wiring should be verified against the physical build.
 
-### 3.5 Camera and Face Readiness
+### Bluetooth and exhibition debugging
 
-The first implementation used fixed timing. We realized that participants might not be ready before the countdown, so we introduced face detection instead of simply extending every waiting period.
+Purrint/Bleak experiments encountered cancellation, D-Bus errors, missing devices and connection timeouts. FunPrint provided a standalone printing command. BLE-only controller configuration helped during development, but dual mode returned after restart and intermittent failures persisted at the showcase.
 
-We investigated OpenCV's available detection interfaces and used YuNet through `FaceDetectorYN`. The local ONNX model avoids dependence on network access. The readiness logic uses a confidence threshold of 0.75, a two-second hold, approximately 0.5 seconds of tolerated temporary face loss, and a 0.15-second check interval. The first-pose waiting timeout is 45 seconds.
+![Bluetooth signal strength observed during debugging](docs/illustrations/bluetooth-signal.png)
 
-We require face readiness only before the first photograph. Applying it to every photograph could prevent participants from turning away or making playful poses. The remaining captures use a timed two-second posing break and three-second countdown.
+The MXW01 advertised with RSSI around −20 dBm, yet direct Bleak connection attempts timed out and its device entry sometimes disappeared. This isolated a connection-stage issue, not an image-generation failure. Interference and other connected clients were investigated as possibilities, not proven causes. We saved all files before printing and avoided automatic retries to prevent duplicates.
 
-The camera preview and saved photo are processed separately. The screen receives a resized monochrome preview with countdown and photo-number overlays; the original color JPEG does not contain those overlays. Face detection is used for presence/readiness, not facial recognition or identification.
+### Remote access and privacy
 
-### 3.6 Fortune Generation
-
-We explored AI-generated text to give participants varied, short and encouraging fortunes. The intended messages are warm rather than predictive or overly specific. No participant photographs are needed for text generation.
-
-The Anthropic API is optional. During testing we encountered missing credentials and runtime exceptions, including `ValueError` and `TypeError`. We kept a local fortune collection so a failed API request would not interrupt the experience. Examples observed during testing include *Good things take detours* and *Leave room for lovely surprises*.
-
-### 3.7 Sound Design
-
-We initially used synthesized countdown and shutter sounds. The synthesized shutter did not feel sufficiently recognizable, so we replaced it with a camera shutter recording from the freedesktop sound theme, processed with FFmpeg to increase perceived loudness and limit clipping. The countdown uses consistent sounds, followed by a more pronounced shutter cue.
-
-For the background music, we discussed the fuller, playful quality of *Little Fortune Teller* and the warmer mood of *Last Train Home*. We wanted both qualities without distracting bells or sharp percussion. The selected original track was **A Warm Winter Waltz (Refined)**, saved as `waiting_music.wav`. Earlier music is preserved in `waiting_music_original.wav`.
-
-Initially, music could continue throughout the experience. We decided to stop it when the camera preview begins, allowing the countdown and shutter to stand out. It resumes during the waiting and concluding stages. The application also has a silent mode for noise-sensitive environments.
-
-### 3.8 Physical Enclosure and Wiring
-
-We explored a railway ticket kiosk, a vintage movie camera, a travel bag and a small house. We chose the house because it connects to home, warmth and the holiday season. We considered thin wood and custom construction before working with a purchased house-shaped structure with its bottom removed.
-
-The enclosure had to accommodate the camera's field of view, the button, the uneven LCD bezel, the Pi behind the front interface, a speaker and an unobstructed paper exit. We explored an internal removable mounting box so paper could be replaced without dismantling the entire exterior. The final mounting details should be recorded using photographs of the actual build.
-
-We began with breadboard and jumper-wire connections, then explored soldering to reduce loose connections. Shared 3.3 V and ground connections were consolidated where appropriate. We kept the 3.3 V and 5 V supplies separate and tested individual components after wiring changes.
-
-<!-- Add enclosure sketches, construction photographs and final internal wiring here. -->
-
-### 3.9 Bluetooth Printer Experiments
-
-We initially experimented with Purrint and Bleak. The printer was discoverable as MXW01, but connection attempts produced device-not-found errors, cancelled asynchronous operations and timeouts. We moved to FunPrint because its command-line image printing interface separated printer communication from the photobooth application.
-
-A BLE-only controller configuration helped during development, after earlier Classic Bluetooth page timeouts. However, Bluetooth settings sometimes reverted to dual-mode, and connection failures persisted even after restoring BLE-only operation.
-
-During exhibition troubleshooting, the printer appeared with RSSI values near −20 dBm, indicating a strong received signal. A direct Bleak connection still timed out after 30 seconds, and BlueZ sometimes removed the device entry during attempted connection. This isolated the immediate failure to Bluetooth connection establishment or discovery rather than ticket image generation. We considered stale device state, another connected client, wireless interference and controller settings, but did not conclusively establish the root cause.
-
-We tested power cycling, rediscovery, clearing cached device entries, restarting Bluetooth and direct printing outside the application. We discussed a preflight connection script and persistent BLE-only configuration, but these are not claimed as deployed solutions.
-
-### 3.10 Reliability, Remote Access and Privacy
-
-We save each photograph before generating or printing the ticket. We do not automatically retry a failed physical print because an ambiguous failure could result in duplicate tickets. Instead, a saved print image can be recovered manually.
-
-We initially accessed the Pi through campus Wi-Fi and local hostnames. Moving between networks complicated SSH access, so we installed Tailscale for remote development, debugging and photograph retrieval.
-
-After the exhibition, we transferred session folders to a Mac using `rsync`. Ticket numbers help identify corresponding digital photographs. We considered a shared Google Drive folder, but raised concerns about exposing other participants' photographs. Private distribution based on ticket numbers was proposed instead. Participant images should not be committed to a public repository without permission.
+Campus network changes made local SSH unreliable; Tailscale provided remote access and `rsync` enabled photo retrieval. We considered a shared Drive folder but preferred ticket-number-based private distribution to avoid exposing other groups’ photos. Chronological session order may not match actual printed ticket numbers.
 
 ## 4. Code and Design Archive
 
@@ -466,44 +339,23 @@ Keep participant photographs and credentials out of the public repository. Verif
 
 ## 5. Testing and Demonstration Video
 
-**Testing video:** <!-- TODO: insert the actual video link before submission. -->
+**Video:** [Add final testing video link here](#)
 
-### Component Testing
-
-| Test | Observed result / status |
+| Test | Result |
 |---|---|
-| LCD rendering | Isolated pixel-pattern test successful; display integrated |
-| LCD orientation | 180-degree display rotation implemented |
-| Physical button and LED | Integrated into start and countdown workflow |
-| Camera capture | Color JPEGs saved successfully |
-| Face detection | Independent test detected faces and reported readiness |
-| Countdown and shutter | Integrated into capture sequence |
-| Background music | Refined soundtrack selected and integrated |
-| Ticket generation | Complete PNG tickets generated successfully |
-| Local fortune fallback | Observed functioning during API errors |
-| Persistent counter | Implemented; preview does not increment it |
-| Printer communication | Individual printing worked during development; intermittent BLE failures remained |
-| Error recovery | Failed print sessions retained photographs and printable PNG |
-| Digital retrieval | Session folders transferred to local computer |
+| LCD, button and webcam | Pixel rendering, input, previews and saved photographs tested |
+| YuNet readiness | Face detection and readiness demonstrated |
+| Countdown, shutter and music | Integrated state-dependent audio and visual feedback |
+| Ticket generation and fallback | Generated ticket images and local fortunes during API errors |
+| BLE printer | Successful development tests; intermittent connection failures remained |
+| Local storage and transfer | Photographs and tickets preserved and retrieved |
 
-### Integrated Testing
+The demonstration should show the enclosure, button press, welcome screen, face readiness, three captures, fortune generation, physical printing if successful, and saved digital output. Include consented participant footage only.
 
-The integrated workflow was tested from button input through photograph capture and ticket generation. Preview mode was used to refine the timing and interface without consuming paper. Direct printer tests and Bleak tests isolated connection failures independently of the main application.
+Future improvements: printer readiness checks, reliable reconnection, a manual recovery queue, improved enclosure access, private photo retrieval and automatic startup.
 
-The testing video should show the real enclosure, hardware, idle screen, button press, welcome animation, live preview, face readiness, countdown, three captures, waiting animation, generated ticket, and physical printing if successful footage is available. Show saved digital images or a failure-recovery example if printing is unavailable. Include only participant footage for which permission has been obtained.
+## 6. Final Reflection
 
-### Known Limitations and Future Work
+The project combined physical computing, software, graphic design, sound and storytelling. Iterating on readiness, typography, sound and physical form taught us that interaction quality depends on small details as much as technical functionality. Real-world Bluetooth and API failures also reinforced the importance of graceful fallbacks. Rather than simply giving participants a photograph, we wanted to give them a little memory for the road.
 
-The primary unresolved issue was intermittent Bluetooth printer connectivity, despite strong advertising signals. The AI service also occasionally failed, but the local fallback preserved ticket generation. The monochrome LCD and printer limit preview and printed detail, while original color photographs retain their separate quality.
-
-Future improvements include printer readiness checking, more reliable BLE reconnection, an explicit failed-print queue, clearer maintenance access, improved thermal image processing, private digital retrieval and automatic startup. These are proposed improvements, not features claimed to be completed.
-
-## Reflection
-
-A Moment in Time began as a completely different project, but the experimentation behind Orbit gave us a foundation to build something more suited to a shared experience. Throughout the project, we learned that interaction design is not just about whether a system works. The timing of a countdown, the sound of a shutter, the typography of a ticket and even the moment when music stops can change how someone feels about using a device.
-
-The failures were equally important. Bluetooth debugging taught us to separate discovery, connection and application behavior. API failures taught us to keep the core experience independent of external services. Capturing and storing photographs before printing meant that a failed connection did not mean a lost memory.
-
-Ultimately, the project brought together hardware, software, graphic design, sound and storytelling to create something people could take with them beyond the exhibition.
-
-*A little memory for the road.*
+*Illustrations are conceptual reconstructions, not photographs of the final hardware. The repository inventory follows the previously retrieved GitHub listing; a fresh installation and final physical wiring have not been independently verified.*
