@@ -1,11 +1,12 @@
 # A Moment in Time
 
-### Next Stop, Home.
-*a little memory for the road.*
+*An interactive thermal-printing photobooth that captures fleeting moments and offers a little fortune for the journey ahead.*
 
-An interactive thermal-printing photobooth that captures fleeting moments and offers a little fortune for the journey ahead.
+**By Rawisara Chairat, Lamiah Khan, and Xiaoxi Xu**
 
-**Cornell Tech · Fall 2026 · Final Project**
+Cornell Tech | Fall 2026
+
+
 
 <!-- Add a photograph of the completed photobooth here. -->
 
