@@ -366,8 +366,11 @@ rsync -avh --progress \
 Keep participant photographs and credentials out of the public repository. Verify that `.gitignore` excludes session folders, virtual environments, `.env` files, local logs and runtime ticket counters. Use consented demonstration photos only.
 
 ## 5. Testing and Demonstration Video
+Here we have a video demonstrating end to end of our product, demonstrating that it works! 
+https://github.com/user-attachments/assets/8e68808f-8171-45d0-8cc4-e0a117f236e9
 
-**Video:** [Add final testing video link here](#)
+End-to-end:
+https://github.com/user-attachments/assets/49daca3f-d0eb-46d2-942e-da75fc22a503
 
 | Test | Result |
 |---|---|
@@ -382,14 +385,7 @@ The demonstration should show the enclosure, button press, welcome screen, face 
 
 Future improvements: printer readiness checks, reliable reconnection, a manual recovery queue, improved enclosure access, private photo retrieval and automatic startup.
 
-## 6. Demo Video
-Here we have a video demonstrating end to end of our product, demonstrating that it works! 
-https://github.com/user-attachments/assets/8e68808f-8171-45d0-8cc4-e0a117f236e9
-
-End-to-end:
-https://github.com/user-attachments/assets/49daca3f-d0eb-46d2-942e-da75fc22a503
-
-## 7. Our Users! 
+## 6. Our Users! 
 We had the most amazing time bringing this project to life, but the experience would not have been nearly as special without all the wonderful friends we made along the way. A Photo Booth is meant to bring people together, and seeing everyone enjoy it made all the hard work worthwhile. Hearing things like “This is my favorite project!” and “Can we take another picture?” reminded us exactly why we built it. Photo booths are supposed to bring people closer, and it was amazing to see it through. Here are some of our favorite memories from IDD Demo Day and Maker Day!
 
 <img width="600" height="450" alt="Wendy_Test" src="https://github.com/user-attachments/assets/8a60af8f-7a46-41e8-98ab-264bc193a818" />
@@ -406,7 +402,7 @@ We had the most amazing time bringing this project to life, but the experience w
 https://github.com/user-attachments/assets/059eb3e3-6470-4941-ac22-084c4b23ec38
 
 
-## 8. Final Reflection
+## 7. Final Reflection
 
 The project combined physical computing, software, graphic design, sound and storytelling. Iterating on readiness, typography, sound and physical form taught us that interaction quality depends on small details as much as technical functionality. Real-world Bluetooth and API failures also reinforced the importance of graceful fallbacks. Rather than simply giving participants a photograph, we wanted to give them a little memory for the road. 
 
