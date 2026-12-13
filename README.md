@@ -102,7 +102,8 @@ LCD Screen Testing:
 The original color images are saved without countdown overlays, and LCD rotation does not affect the saved photos.
 <img width="600" height="450" alt="IMG_2394" src="https://github.com/user-attachments/assets/951d649f-dc38-42b2-9f69-bb3cbd112cd4" />
 
-Connections: 
+Fully Connected Circuit: 
+
 <img width="600" height="450" alt="IMG_2393" src="https://github.com/user-attachments/assets/a7d0d74d-3b5f-4009-96ea-f0feb95261ce" />
 
 ### Fortunes and sound
