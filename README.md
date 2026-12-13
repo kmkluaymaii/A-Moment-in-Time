@@ -74,6 +74,9 @@ One button press starts the experience. The camera waits for a face before the f
 
 Long-running ticket generation and printing are separated from the interface so waiting animations can continue.
 
+### Pre-Enclosure Demo: 
+https://github.com/user-attachments/assets/53993615-cf30-48e2-bba6-0a3032f9bf3c
+
 ## 3. Documentation of Design Process
 
 ### Visual identity and ticket design
@@ -130,9 +133,6 @@ The MXW01 advertised with RSSI around −20 dBm, yet direct Bleak connection att
 ### Remote access and privacy
 
 Campus network changes made local SSH unreliable; Tailscale provided remote access and `rsync` enabled photo retrieval. We considered a shared Drive folder but preferred ticket-number-based private distribution to avoid exposing other groups’ photos. Chronological session order may not match actual printed ticket numbers.
-
-### Pre-Enclosure Demo: 
-https://github.com/user-attachments/assets/53993615-cf30-48e2-bba6-0a3032f9bf3c
 
 
 ## 4. Code and Design Archive
