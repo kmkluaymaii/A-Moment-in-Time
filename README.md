@@ -83,11 +83,14 @@ https://github.com/user-attachments/assets/53993615-cf30-48e2-bba6-0a3032f9bf3c
 
 Firstly, we had to decide on a printer. Thermal printing was chosen for its compact size, inexpensive paper and ink-free operation. Its monochrome limitation became part of the aesthetic. We removed the barcode and QR code, refined stars that extended past the border, retained serif typography, added fortunes and ticket numbers, and shortened the layout to conserve paper. Three landscape photos accommodate groups while retaining the classic photo-strip format.
 
+
 **Testing Thermal Printer:**
 
 <img width="400" height="533" alt="IMG_2347" src="https://github.com/user-attachments/assets/6244fdfb-03f7-4d8b-8cc7-bfcfbe7969f8" />
 
+&nbsp;
 
+**Ticket Layout and Design:**
 
 <img width="600" alt="Ticket template and illustrative sample" src="docs/illustrations/ticket-layout.png" />
 
@@ -409,18 +412,28 @@ Testing with participants allowed us to evaluate both technical functionality an
 - Automatic startup for a standalone photobooth experience
 
 ## 6. Our Users! 
-We had the most amazing time bringing this project to life, but the experience would not have been nearly as special without all the wonderful friends we made along the way. A Photo Booth is meant to bring people together, and seeing everyone enjoy it made all the hard work worthwhile. Hearing things like “This is my favorite project!” and “Can we take another picture?” reminded us exactly why we built it. Photo booths are supposed to bring people closer, and it was amazing to see it through. Here are some of our favorite memories from IDD Demo Day and Maker Day!
+We had the most amazing time bringing this project to life, but the experience would not have been nearly as special without all the wonderful friends we made along the way. A Photo Booth is meant to bring people together, and seeing everyone enjoy it made all the hard work worthwhile. Hearing things like “This is my favorite project!” and “Can we take another picture?” reminded us exactly why we built it. Photo booths are supposed to bring people closer, and it was amazing to see it through. Here are some of our favorite memories from IDD Demo Day and Made in MakerLab Day!
 
-<img width="600" height="450" alt="Wendy_Test" src="https://github.com/user-attachments/assets/8a60af8f-7a46-41e8-98ab-264bc193a818" />
+<p align="center">
+  <img width="48%" alt="Wendy_Test" src="https://github.com/user-attachments/assets/8a60af8f-7a46-41e8-98ab-264bc193a818" />
+  <img width="48%" alt="output_test" src="https://github.com/user-attachments/assets/4b3ac0a7-33ed-4606-8225-d96b3ace20f1" />
+</p>
 
-<img width="600" height="450" alt="output_test" src="https://github.com/user-attachments/assets/4b3ac0a7-33ed-4606-8225-d96b3ace20f1" />
-<img width="350" height="337" alt="Screenshot 2026-12-12 at 7 40 04 PM" src="https://github.com/user-attachments/assets/8d5049ae-d8b5-4f89-9a83-7812ecf05f45" />
+<p align="center">
+  <img width="48%" alt="fun_test" src="https://github.com/user-attachments/assets/40cd9762-9a14-475d-82dd-62c60431e16a" />
+  <img width="48%" alt="Group_test" src="https://github.com/user-attachments/assets/964c5592-c67a-4012-a221-d059bcdb9755" />
+</p>
 
-<img width="600" height="450" alt="fun_test" src="https://github.com/user-attachments/assets/40cd9762-9a14-475d-82dd-62c60431e16a" />
+<p align="center">
+  <img width="35%" alt="Device_Image" src="https://github.com/user-attachments/assets/0b2152a7-33a4-46ae-92e8-1701d6ccb39d" />
+  <img width="48%" alt="Photobooth memories" src="https://github.com/user-attachments/assets/8d5049ae-d8b5-4f89-9a83-7812ecf05f45" />
+</p>
 
+### Our Favorite Little User of the Day! ♡
 
-<img width="400" height="533" alt="Device_Image" src="https://github.com/user-attachments/assets/0b2152a7-33a4-46ae-92e8-1701d6ccb39d" />
-<img width="600" height="450" alt="Group_test" src="https://github.com/user-attachments/assets/964c5592-c67a-4012-a221-d059bcdb9755" />
+One of the sweetest moments of the day was seeing our
+youngest visitor enjoy the photobooth. A little reminder
+that making memories is for everyone, no matter their age!
 
 https://github.com/user-attachments/assets/059eb3e3-6470-4941-ac22-084c4b23ec38
 
