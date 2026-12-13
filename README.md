@@ -366,24 +366,47 @@ rsync -avh --progress \
 Keep participant photographs and credentials out of the public repository. Verify that `.gitignore` excludes session folders, virtual environments, `.env` files, local logs and runtime ticket counters. Use consented demonstration photos only.
 
 ## 5. Testing and Demonstration Video
-Here we have a video demonstrating end to end of our product: 
+
+Throughout development, we tested individual components
+before integrating them into the complete photobooth experience.
+
+### Interaction and Photo Capture Demo
+
+This video demonstrates the interactive experience, including
+button input, face detection, countdown, photo capture and
+ticket generation. The printer was turned off during this
+demonstration, so no physical ticket was produced.
+
 https://github.com/user-attachments/assets/8e68808f-8171-45d0-8cc4-e0a117f236e9
 
-End-to-end:
+### End-to-End Demonstration
+
+This video demonstrates the fully functioning photobooth,
+from initiating a session and capturing three photographs
+to generating a fortune and printing the physical ticket.
+
 https://github.com/user-attachments/assets/49daca3f-d0eb-46d2-942e-da75fc22a503
+
+### Testing Results
 
 | Test | Result |
 |---|---|
 | LCD, button and webcam | Pixel rendering, input, previews and saved photographs tested |
 | YuNet readiness | Face detection and readiness demonstrated |
 | Countdown, shutter and music | Integrated state-dependent audio and visual feedback |
-| Ticket generation and fallback | Generated ticket images and local fortunes during API errors |
+| Ticket generation and fallback | Successfully generated photo strips and fortunes, with local fallbacks during API failures |
 | BLE printer | Successful development tests; intermittent connection failures remained |
 | Local storage and transfer | Photographs and tickets preserved and retrieved |
 
-The demonstration should show the enclosure, button press, welcome screen, face readiness, three captures, fortune generation, physical printing if successful, and saved digital output. Include consented participant footage only.
+Testing with participants allowed us to evaluate both technical functionality and usability in real-world settings. Observing first-time users also highlighted opportunities to provide clearer feedback during photo capture and ticket processing.
 
-Future improvements: printer readiness checks, reliable reconnection, a manual recovery queue, improved enclosure access, private photo retrieval and automatic startup.
+### Future Improvements
+
+- Printer readiness checks and more reliable Bluetooth reconnection
+- A manual recovery queue for unsuccessful print attempts
+- Improved enclosure accessibility and maintenance
+- Private digital photo retrieval
+- Automatic startup for a standalone photobooth experience
 
 ## 6. Our Users! 
 We had the most amazing time bringing this project to life, but the experience would not have been nearly as special without all the wonderful friends we made along the way. A Photo Booth is meant to bring people together, and seeing everyone enjoy it made all the hard work worthwhile. Hearing things like “This is my favorite project!” and “Can we take another picture?” reminded us exactly why we built it. Photo booths are supposed to bring people closer, and it was amazing to see it through. Here are some of our favorite memories from IDD Demo Day and Maker Day!
@@ -405,5 +428,3 @@ https://github.com/user-attachments/assets/059eb3e3-6470-4941-ac22-084c4b23ec38
 ## 7. Final Reflection
 
 The project combined physical computing, software, graphic design, sound and storytelling. Iterating on readiness, typography, sound and physical form taught us that interaction quality depends on small details as much as technical functionality. Real-world Bluetooth and API failures also reinforced the importance of graceful fallbacks. Rather than simply giving participants a photograph, we wanted to give them a little memory for the road. 
-
-*Illustrations are conceptual reconstructions, not photographs of the final hardware. The repository inventory follows the previously retrieved GitHub listing; a fresh installation and final physical wiring have not been independently verified.*
