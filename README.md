@@ -1,4 +1,4 @@
-# A Moment in Time
+<img width="4032" height="3024" alt="output_test" src="https://github.com/user-attachments/assets/778ea10e-6fe6-420c-b846-897736b11ff6" /># A Moment in Time
 
 *A little memory for the road.*
 
@@ -358,15 +358,29 @@ The demonstration should show the enclosure, button press, welcome screen, face 
 
 Future improvements: printer readiness checks, reliable reconnection, a manual recovery queue, improved enclosure access, private photo retrieval and automatic startup.
 
-## 7. Video Demonstrating The Project
+## 6. Demo Video
 Here we have a video demonstrating end to end of our product, demonstrating that it works! 
 
 https://github.com/user-attachments/assets/8e68808f-8171-45d0-8cc4-e0a117f236e9
+
+## 7. Our Users! 
+We had the most amazing time bringing this project to life, but the experience would not have been nearly as special without all the wonderful friends we made along the way. A Photo Booth is meant to bring people together, and seeing everyone enjoy it made all the hard work worthwhile. Hearing things like “This is my favorite project!” and “Can we take another picture?” reminded us exactly why we built it. Photo booths are supposed to bring people closer, and it was amazing to see it through. Here are some of our favorite memories from IDD Demo Day and Maker Day!
+
+<img width="4032" height="3024" alt="Wendy_Test" src="https://github.com/user-attachments/assets/8a60af8f-7a46-41e8-98ab-264bc193a818" />
+
+<img width="4032" height="3024" alt="output_test" src="https://github.com/user-attachments/assets/4b3ac0a7-33ed-4606-8225-d96b3ace20f1" />
+<img width="350" height="337" alt="Screenshot 2026-12-12 at 7 40 04 PM" src="https://github.com/user-attachments/assets/8d5049ae-d8b5-4f89-9a83-7812ecf05f45" />
+
+<img width="4032" height="3024" alt="fun_test" src="https://github.com/user-attachments/assets/40cd9762-9a14-475d-82dd-62c60431e16a" />
+
+
+<img width="3024" height="4032" alt="Device_Image" src="https://github.com/user-attachments/assets/0b2152a7-33a4-46ae-92e8-1701d6ccb39d" />
+<img width="4032" height="3024" alt="Group_test" src="https://github.com/user-attachments/assets/964c5592-c67a-4012-a221-d059bcdb9755" />
 
 
 
 ## 8. Final Reflection
 
-The project combined physical computing, software, graphic design, sound and storytelling. Iterating on readiness, typography, sound and physical form taught us that interaction quality depends on small details as much as technical functionality. Real-world Bluetooth and API failures also reinforced the importance of graceful fallbacks. Rather than simply giving participants a photograph, we wanted to give them a little memory for the road.
+The project combined physical computing, software, graphic design, sound and storytelling. Iterating on readiness, typography, sound and physical form taught us that interaction quality depends on small details as much as technical functionality. Real-world Bluetooth and API failures also reinforced the importance of graceful fallbacks. Rather than simply giving participants a photograph, we wanted to give them a little memory for the road. 
 
 *Illustrations are conceptual reconstructions, not photographs of the final hardware. The repository inventory follows the previously retrieved GitHub listing; a fresh installation and final physical wiring have not been independently verified.*
