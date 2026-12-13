@@ -76,11 +76,7 @@ Long-running ticket generation and printing are separated from the interface so 
 
 ### Visual identity and ticket design
 
-We explored *Next Stop, Home*, *Next Stop, Tomorrow*, *Wish You Were Here*, *Until Next Time* and *Before Tomorrow*. **A Moment in Time** felt less tied to a specific destination, while *a little memory for the road* preserved the journey-home theme.
-
-![Illustrated ticket design inspirations](docs/illustrations/ticket-inspiration.png)
-
-Thermal printing was chosen for its compact size, inexpensive paper and ink-free operation. Its monochrome limitation became part of the aesthetic. We removed the barcode and QR code, refined stars that extended past the border, retained serif typography, added fortunes and ticket numbers, and shortened the layout to conserve paper. Three landscape photos accommodate groups while retaining the classic photo-strip format.
+Firstly, we had to decide on a printer. Thermal printing was chosen for its compact size, inexpensive paper and ink-free operation. Its monochrome limitation became part of the aesthetic. We removed the barcode and QR code, refined stars that extended past the border, retained serif typography, added fortunes and ticket numbers, and shortened the layout to conserve paper. Three landscape photos accommodate groups while retaining the classic photo-strip format.
 
 ![Ticket template and illustrative sample](docs/illustrations/ticket-layout.png)
 
@@ -103,10 +99,9 @@ The Anthropic API adds short, varied fortunes without sending participant photos
 Synthetic shutter sounds were replaced with a recorded shutter processed using FFmpeg. Three identical countdown cues lead into a louder shutter. We explored the fuller sound of *Little Fortune Teller* and the warmer mood of *Last Train Home*, choosing a refined winter waltz with piano and strings rather than sharp bells. Music pauses during capture to avoid competing with cues; silent mode disables audio.
 
 ### Physical enclosure
+<img width="1364" height="1607" alt="IMG_4103" src="https://github.com/user-attachments/assets/3dff4bbc-000c-42aa-b15e-52f1dd7f23a6" />
 
-![Four illustrated enclosure concepts](docs/illustrations/enclosure-concepts.png)
-
-We considered a ticket kiosk, vintage camera and travel bag before choosing a purchased little house for its warm, homeward theme. We explored thin wood and a removable inner mount for paper changes, concealed the uneven LCD bezel, and planned space for camera, printer, Pi and wiring. Jumper-wire prototyping preceded soldering and shared 3.3 V/ground connections. The final mounting mechanism and backlight wiring should be verified against the physical build.
+We considered a classic suitcase enclosure, a modern box, a fortune-telling design, and a holiday house. We wanted the design to be unique while embracing the warmth and charm of the holiday season, so we ultimately chose the holiday house concept. Its cozy, festive appearance makes the booth feel inviting and memorable, while still keeping the technology simple, compact, and easy to use. However, we kept the "fortune ticket" vibe to our photo booths using the API key, generating different fortunes for our users! Think of it like fortunes for the new year. 
 
 ### Bluetooth and exhibition debugging
 
