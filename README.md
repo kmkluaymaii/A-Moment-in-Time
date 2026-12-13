@@ -358,7 +358,14 @@ The demonstration should show the enclosure, button press, welcome screen, face 
 
 Future improvements: printer readiness checks, reliable reconnection, a manual recovery queue, improved enclosure access, private photo retrieval and automatic startup.
 
-## 6. Final Reflection
+## 7. Video Demonstrating The Project
+Here we have a video demonstrating end to end of our product, demonstrating that it works! 
+
+https://github.com/user-attachments/assets/8e68808f-8171-45d0-8cc4-e0a117f236e9
+
+
+
+## 8. Final Reflection
 
 The project combined physical computing, software, graphic design, sound and storytelling. Iterating on readiness, typography, sound and physical form taught us that interaction quality depends on small details as much as technical functionality. Real-world Bluetooth and API failures also reinforced the importance of graceful fallbacks. Rather than simply giving participants a photograph, we wanted to give them a little memory for the road.
 
