@@ -1,4 +1,4 @@
-<img width="4032" height="3024" alt="output_test" src="https://github.com/user-attachments/assets/778ea10e-6fe6-420c-b846-897736b11ff6" /># A Moment in Time
+# A Moment in Time
 
 *A little memory for the road.*
 
