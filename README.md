@@ -3,9 +3,7 @@
 *A little memory for the road.*
 
 **By Rawisara Chairat, Lamiah Khan, and Xiaoxi Xu**  
-Cornell Tech,<img width="1838" height="338" alt="Screenshot 2026-12-12 at 7 51 31 PM" src="https://github.com/user-attachments/assets/17a11b49-1120-46df-ae47-be22f57330ae" />
-<img width="902" height="165" alt="Screenshot 2026-12-12 at 7 51 07 PM" src="https://github.com/user-attachments/assets/b249d6fe-5e32-4944-99b0-55759728346f" />
- Fall 2026
+Cornell Tech,Fall 2026
 
 A nostalgic, interactive photobooth that turns fleeting moments into printed keepsakes, with a little fortune for the journey ahead.
 
@@ -37,7 +35,8 @@ The interaction is intentionally minimal:
 | Dec 4–5 | Ticket design, camera workflow and BLE printer testing |
 | Dec 5–6 | Face detection, audio, automatic ticket generation and assembly |
 | Dec 6–8 | Showcase testing, photo distribution and documentation |
-<img width="1838" height="338" alt="Screenshot 2026-12-12 at 7 51 31 PM" src="https://github.com/user-attachments/assets/47ae014b-02de-443c-8ed4-61af9bfe9ea8" />
+<img width="1838" height="338" alt="Screenshot 2026-12-12 at 7 51 31 PM" src="https://github.com/user-attachments/assets/34ecd28c-68c7-4b20-9aea-be3292e68fa2" />
+
 
 ### Hardware and software
 
