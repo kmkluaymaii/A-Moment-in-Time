@@ -3,7 +3,7 @@
 *A little memory for the road.*
 
 **By Rawisara Chairat, Lamiah Khan, and Xiaoxi Xu**  
-Cornell Tech,Fall 2026
+Cornell Tech, Fall 2026
 
 A nostalgic, interactive photobooth that turns fleeting moments into printed keepsakes, with a little fortune for the journey ahead.
 
