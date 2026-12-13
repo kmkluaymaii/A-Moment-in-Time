@@ -13,7 +13,7 @@ A nostalgic, interactive photobooth that turns fleeting moments into printed kee
 
 We designed the photobooth for the end of the semester, when students are preparing to go home and say goodbye before winter break. Each session captures three photographs and generates a vintage-inspired thermal ticket with a short fortune and a ticket number.
 
-<img width="4032" height="3024" alt="Print_Function" src="https://github.com/user-attachments/assets/7c3f6d95-00e5-47ed-929a-783bbe6427e2" />
+<img width="600" height="450" alt="Print_Function" src="https://github.com/user-attachments/assets/7c3f6d95-00e5-47ed-929a-783bbe6427e2" />
 
 Our original project, **Orbit**, was a desktop companion with voice-controlled tasks, a focus timer, animated expressions, a camera, a button and a Bluetooth lamp. However, we then had two observations. First, there are no photo booths on Roosevelt Island, despite consistent demand around the holidays for a way to capture moments with friends. Second, the photo booths that do exist across the city are largely undifferentiated: the same frames, the same strips, the same generic templates. There is little variety in theme or point of view. Thus, we shifted to our new project: a small, holiday-themed photobooth designed to be fast, approachable, and distinctive.
 
@@ -35,7 +35,7 @@ The interaction is intentionally minimal:
 | Dec 4–5 | Ticket design, camera workflow and BLE printer testing |
 | Dec 5–6 | Face detection, audio, automatic ticket generation and assembly |
 | Dec 6–8 | Showcase testing, photo distribution and documentation |
-<img width="1838" height="338" alt="Screenshot 2026-12-12 at 7 51 31 PM" src="https://github.com/user-attachments/assets/34ecd28c-68c7-4b20-9aea-be3292e68fa2" />
+<img width="700" height="129" alt="Screenshot 2026-12-12 at 7 51 31 PM" src="https://github.com/user-attachments/assets/34ecd28c-68c7-4b20-9aea-be3292e68fa2" />
 
 
 ### Hardware and software
@@ -60,17 +60,17 @@ Local fortunes replace failed API requests. Photos and generated tickets remain 
 
 ### User experience
 
-<img width="1640" height="1043" alt="IMG_4102" src="https://github.com/user-attachments/assets/79c2cfcd-ca2f-4cab-a9c3-c1b34bbe349a" />
+<img width="600" height="382" alt="IMG_4102" src="https://github.com/user-attachments/assets/79c2cfcd-ca2f-4cab-a9c3-c1b34bbe349a" />
 
 One button press starts the experience. The camera waits for a face before the first countdown, captures three photos with audio and LED cues, and generates a ticket. Music pauses during photography and resumes during processing. The system then returns to idle; errors retain the saved images for recovery.
 
 ### System architecture
 
-![Raspberry Pi system architecture](docs/illustrations/system-architecture.png)
+<img width="600" alt="Raspberry Pi system architecture" src="docs/illustrations/system-architecture.png" />
 
 ### Application state machine
 
-![Photobooth application states](docs/illustrations/state-machine.png)
+<img width="600" alt="Photobooth application states" src="docs/illustrations/state-machine.png" />
 
 Long-running ticket generation and printing are separated from the interface so waiting animations can continue.
 
@@ -81,11 +81,11 @@ Long-running ticket generation and printing are separated from the interface so 
 Firstly, we had to decide on a printer. Thermal printing was chosen for its compact size, inexpensive paper and ink-free operation. Its monochrome limitation became part of the aesthetic. We removed the barcode and QR code, refined stars that extended past the border, retained serif typography, added fortunes and ticket numbers, and shortened the layout to conserve paper. Three landscape photos accommodate groups while retaining the classic photo-strip format.
 
 Testing Thermal Printer:
-<img width="3024" height="4032" alt="IMG_2347" src="https://github.com/user-attachments/assets/6244fdfb-03f7-4d8b-8cc7-bfcfbe7969f8" />
+<img width="400" height="533" alt="IMG_2347" src="https://github.com/user-attachments/assets/6244fdfb-03f7-4d8b-8cc7-bfcfbe7969f8" />
 
 
 
-![Ticket template and illustrative sample](docs/illustrations/ticket-layout.png)
+<img width="600" alt="Ticket template and illustrative sample" src="docs/illustrations/ticket-layout.png" />
 
 Pillow composes the ticket from a 384 × 1185 px template. Each photo is 336 × 189 px, with x-offset 24, initial y-offset 200 and 7 px gaps. A subtle fortune-text rotation was explored. The printable copy is rotated 180° for bottom-first output; the digital ticket remains upright.
 
@@ -96,14 +96,14 @@ The Nokia 5110 was reused from Orbit. Its low resolution complements the vintage
 
 Fixed initial timing risked capturing before participants were ready. YuNet face detection instead requires a face for 2 seconds (confidence 0.75, temporary loss tolerance 0.5 s, check interval 0.15 s). The first positioning delay is 2 s, timeout 45 s, countdown 3 s and subsequent pose breaks 2 s. Detection gates only the first photo so later poses can be spontaneous. This is face detection, not identity recognition.
 
-![Separate LCD preview and saved photograph pipelines](docs/illustrations/image-pipeline.png)
+<img width="600" alt="Separate LCD preview and saved photograph pipelines" src="docs/illustrations/image-pipeline.png" />
 
 LCD Screen Testing: 
 The original color images are saved without countdown overlays, and LCD rotation does not affect the saved photos.
-<img width="4032" height="3024" alt="IMG_2394" src="https://github.com/user-attachments/assets/951d649f-dc38-42b2-9f69-bb3cbd112cd4" />
+<img width="600" height="450" alt="IMG_2394" src="https://github.com/user-attachments/assets/951d649f-dc38-42b2-9f69-bb3cbd112cd4" />
 
 Connections: 
-<img width="4032" height="3024" alt="IMG_2393" src="https://github.com/user-attachments/assets/a7d0d74d-3b5f-4009-96ea-f0feb95261ce" />
+<img width="600" height="450" alt="IMG_2393" src="https://github.com/user-attachments/assets/a7d0d74d-3b5f-4009-96ea-f0feb95261ce" />
 
 ### Fortunes and sound
 
@@ -116,13 +116,13 @@ https://github.com/user-attachments/assets/c9ee257e-dbfc-483b-8120-8acbd29f3801
 
 ### Physical enclosure
 We considered a classic suitcase enclosure, a modern box, a fortune-telling design, and a holiday house. We wanted the design to be unique while embracing the warmth and charm of the holiday season, so we ultimately chose the holiday house concept. Its cozy, festive appearance makes the booth feel inviting and memorable, while still keeping the technology simple, compact, and easy to use. However, we kept the "fortune ticket" vibe to our photo booths using the API key, generating different fortunes for our users! Think of it like fortunes for the new year. 
-<img width="1364" height="1607" alt="IMG_4103" src="https://github.com/user-attachments/assets/3dff4bbc-000c-42aa-b15e-52f1dd7f23a6" />
+<img width="400" height="471" alt="IMG_4103" src="https://github.com/user-attachments/assets/3dff4bbc-000c-42aa-b15e-52f1dd7f23a6" />
 
 ### Bluetooth and exhibition debugging
 
 Purrint/Bleak experiments encountered cancellation, D-Bus errors, missing devices and connection timeouts. FunPrint provided a standalone printing command. BLE-only controller configuration helped during development, but dual mode returned after restart and intermittent failures persisted at the showcase.
 
-![Bluetooth signal strength observed during debugging](docs/illustrations/bluetooth-signal.png)
+<img width="600" alt="Bluetooth signal strength observed during debugging" src="docs/illustrations/bluetooth-signal.png" />
 
 The MXW01 advertised with RSSI around −20 dBm, yet direct Bleak connection attempts timed out and its device entry sometimes disappeared. This isolated a connection-stage issue, not an image-generation failure. Interference and other connected clients were investigated as possibilities, not proven causes. We saved all files before printing and avoided automatic retries to prevent duplicates.
 
@@ -385,16 +385,16 @@ https://github.com/user-attachments/assets/8e68808f-8171-45d0-8cc4-e0a117f236e9
 ## 7. Our Users! 
 We had the most amazing time bringing this project to life, but the experience would not have been nearly as special without all the wonderful friends we made along the way. A Photo Booth is meant to bring people together, and seeing everyone enjoy it made all the hard work worthwhile. Hearing things like “This is my favorite project!” and “Can we take another picture?” reminded us exactly why we built it. Photo booths are supposed to bring people closer, and it was amazing to see it through. Here are some of our favorite memories from IDD Demo Day and Maker Day!
 
-<img width="4032" height="3024" alt="Wendy_Test" src="https://github.com/user-attachments/assets/8a60af8f-7a46-41e8-98ab-264bc193a818" />
+<img width="600" height="450" alt="Wendy_Test" src="https://github.com/user-attachments/assets/8a60af8f-7a46-41e8-98ab-264bc193a818" />
 
-<img width="4032" height="3024" alt="output_test" src="https://github.com/user-attachments/assets/4b3ac0a7-33ed-4606-8225-d96b3ace20f1" />
+<img width="600" height="450" alt="output_test" src="https://github.com/user-attachments/assets/4b3ac0a7-33ed-4606-8225-d96b3ace20f1" />
 <img width="350" height="337" alt="Screenshot 2026-12-12 at 7 40 04 PM" src="https://github.com/user-attachments/assets/8d5049ae-d8b5-4f89-9a83-7812ecf05f45" />
 
-<img width="4032" height="3024" alt="fun_test" src="https://github.com/user-attachments/assets/40cd9762-9a14-475d-82dd-62c60431e16a" />
+<img width="600" height="450" alt="fun_test" src="https://github.com/user-attachments/assets/40cd9762-9a14-475d-82dd-62c60431e16a" />
 
 
-<img width="3024" height="4032" alt="Device_Image" src="https://github.com/user-attachments/assets/0b2152a7-33a4-46ae-92e8-1701d6ccb39d" />
-<img width="4032" height="3024" alt="Group_test" src="https://github.com/user-attachments/assets/964c5592-c67a-4012-a221-d059bcdb9755" />
+<img width="400" height="533" alt="Device_Image" src="https://github.com/user-attachments/assets/0b2152a7-33a4-46ae-92e8-1701d6ccb39d" />
+<img width="600" height="450" alt="Group_test" src="https://github.com/user-attachments/assets/964c5592-c67a-4012-a221-d059bcdb9755" />
 
 https://github.com/user-attachments/assets/059eb3e3-6470-4941-ac22-084c4b23ec38
 
