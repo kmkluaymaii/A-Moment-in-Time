@@ -366,7 +366,7 @@ rsync -avh --progress \
 Keep participant photographs and credentials out of the public repository. Verify that `.gitignore` excludes session folders, virtual environments, `.env` files, local logs and runtime ticket counters. Use consented demonstration photos only.
 
 ## 5. Testing and Demonstration Video
-Here we have a video demonstrating end to end of our product, demonstrating that it works! 
+Here we have a video demonstrating end to end of our product: 
 https://github.com/user-attachments/assets/8e68808f-8171-45d0-8cc4-e0a117f236e9
 
 End-to-end:
