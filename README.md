@@ -13,6 +13,8 @@ A nostalgic, interactive photobooth that turns fleeting moments into printed kee
 
 We designed the photobooth for the end of the semester, when students are preparing to go home and say goodbye before winter break. Each session captures three photographs and generates a vintage-inspired thermal ticket with a short fortune and a ticket number.
 
+<img width="4032" height="3024" alt="Print_Function" src="https://github.com/user-attachments/assets/7c3f6d95-00e5-47ed-929a-783bbe6427e2" />
+
 Our original project, **Orbit**, was a desktop companion with voice-controlled tasks, a focus timer, animated expressions, a camera, a button and a Bluetooth lamp. However, we then had two observations. First, there are no photo booths on Roosevelt Island, despite consistent demand around the holidays for a way to capture moments with friends. Second, the photo booths that do exist across the city are largely undifferentiated: the same frames, the same strips, the same generic templates. There is little variety in theme or point of view. Thus, we shifted to our new project: a small, holiday-themed photobooth designed to be fast, approachable, and distinctive.
 
 The interaction is intentionally minimal:
