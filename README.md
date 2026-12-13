@@ -2,7 +2,7 @@
 
 *A little memory for the road.*
 
-**By Rawisara Chairat, Lamiah Khan, and Xiaoxi Xu**  
+**By Rawisara Chairat, Lamiah Khan and Xiaoxi Xu**  
 Cornell Tech, Fall 2026
 
 A nostalgic, interactive photobooth that turns fleeting moments into printed keepsakes, with a little fortune for the journey ahead.
@@ -17,7 +17,7 @@ We designed the photobooth for the end of the semester, when students are prepar
 
 Our original project, **Orbit**, was a desktop companion with voice-controlled tasks, a focus timer, animated expressions, a camera, a button and a Bluetooth lamp. However, we then had two observations. First, there are no photo booths on Roosevelt Island, despite consistent demand around the holidays for a way to capture moments with friends. Second, the photo booths that do exist across the city are largely undifferentiated: the same frames, the same strips, the same generic templates. There is little variety in theme or point of view. Thus, we shifted to our new project: a small, holiday-themed photobooth designed to be fast, approachable, and distinctive.
 
-The interaction is intentionally minimal:
+The interaction is intentionally simple:
 - The user presses a single button.
 - The device tracks the user's face and waits until the user is properly framed.
 - A countdown begins.
@@ -129,6 +129,7 @@ https://github.com/user-attachments/assets/c9ee257e-dbfc-483b-8120-8acbd29f3801
 We considered a classic suitcase enclosure, a modern box, a fortune-telling design, and a holiday house. We wanted the design to be unique while embracing the warmth and charm of the holiday season, so we ultimately chose the holiday house concept. Its cozy, festive appearance makes the booth feel inviting and memorable, while still keeping the technology simple, compact, and easy to use. However, we kept the "fortune ticket" vibe to our photo booths using the API key, generating different fortunes for our users! Think of it like fortunes for the new year. 
 
 <img width="400" height="471" alt="NBMetadataCache" src="https://github.com/user-attachments/assets/497351ed-08fe-4d4f-87b0-56197f831ee7" />
+
 ### Bluetooth and exhibition debugging
 
 Purrint/Bleak experiments encountered cancellation, D-Bus errors, missing devices and connection timeouts. FunPrint provided a standalone printing command. BLE-only controller configuration helped during development, but dual mode returned after restart and intermittent failures persisted at the showcase.
@@ -150,57 +151,79 @@ The following files are present in the repository at the time of documentation. 
 
 ```text
 A-Moment-in-Time/
-├── funprint/
-├── models/
+├── docs/
+│   └── illustrations/       # Design and system illustrations
+├── funprint/                 # Thermal printer software
+├── models/                   # Face detection model
+├── fortune_booth_music.py    # Final application
+├── fortune_booth*.py        # Earlier application iterations
+├── *_test.py                # Component testing scripts
+├── ticket_generator*.py     # Ticket and fortune generation
+├── face_detector.py         # Face readiness logic
+├── background_music.py      # Music playback
+├── ticket_frame.png         # Ticket design template
+├── *.wav                    # Music and sound effects
+├── requirements-*.txt       # Python dependencies
 ├── .gitignore
-├── README.md
-├── background_music.py
-├── camera_preview.py
-├── camera_shutter.wav
-├── face_detection_test.py
-├── face_detector.py
-├── fortune_booth.py
-├── fortune_booth_auto.py
-├── fortune_booth_face_detection.py
-├── fortune_booth_music.py
-├── fortune_booth_real_shutter.py
-├── fortune_booth_shutter.py
-├── fortune_booth_sound.py
-├── generate_music.py
-├── photobooth_test.py
-├── requirements-pi.txt
-├── requirements-printer.txt
-├── ticket_frame.png
-├── ticket_generator.py
-├── ticket_generator_ai.py
-├── waiting_music.wav
-└── waiting_music_original.wav
+└── README.md
 ```
+
+The main entry point is `fortune_booth_music.py`. Earlier implementations are retained for reference and are not required to be run separately.
 
 ### Code Guide
 
+#### Final Implementation
+
+The following files support the final photobooth experience.
+The main entry point is `fortune_booth_music.py`, which brings
+together the camera, LCD, button, face detection, audio,
+ticket generation and Bluetooth printing.
+
 | File | Purpose |
 |---|---|
-| [fortune_booth_music.py](fortune_booth_music.py) | Final integrated application and entry point |
-| [fortune_booth.py](fortune_booth.py) | Early camera-based interaction |
-| [fortune_booth_auto.py](fortune_booth_auto.py) | Automatic ticket generation and printing |
-| [fortune_booth_sound.py](fortune_booth_sound.py) | Audio feedback iteration |
-| [fortune_booth_shutter.py](fortune_booth_shutter.py) | Synthetic shutter iteration |
-| [fortune_booth_real_shutter.py](fortune_booth_real_shutter.py) | Recorded shutter and print orientation iteration |
-| [fortune_booth_face_detection.py](fortune_booth_face_detection.py) | Face readiness integration |
-| [face_detector.py](face_detector.py) | YuNet detection and readiness logic |
-| [background_music.py](background_music.py) | State-dependent background playback |
-| [ticket_generator.py](ticket_generator.py) | Template-based composition |
-| [ticket_generator_ai.py](ticket_generator_ai.py) | Fortune generation and local fallback |
-| [camera_preview.py](camera_preview.py) | Camera preview testing |
-| [face_detection_test.py](face_detection_test.py) | Independent face detection test |
-| [photobooth_test.py](photobooth_test.py) | Early photobooth testing |
-| [generate_music.py](generate_music.py) | Music generation experiments |
-| [ticket_frame.png](ticket_frame.png) | Graphical ticket template |
-| [models/](models/) | Local face detection assets |
-| [funprint/](funprint/) | Printer software archive |
-| [requirements-pi.txt](requirements-pi.txt) | Main environment dependency record |
-| [requirements-printer.txt](requirements-printer.txt) | Printer environment dependency record |
+| [fortune_booth_music.py](fortune_booth_music.py) | Final integrated application and main entry point |
+| [face_detector.py](face_detector.py) | YuNet face detection and user readiness logic |
+| [background_music.py](background_music.py) | Background music playback based on application state |
+| [ticket_generator.py](ticket_generator.py) | Template-based ticket composition |
+| [ticket_generator_ai.py](ticket_generator_ai.py) | AI-generated fortunes and local fallback |
+| [ticket_frame.png](ticket_frame.png) | Final graphical ticket template |
+| [camera_shutter.wav](camera_shutter.wav) | Camera shutter audio |
+| [waiting_music.wav](waiting_music.wav) | Final background music |
+| [models/](models/) | Local face detection model |
+| [funprint/](funprint/) | Bluetooth thermal printing software |
+| [requirements-pi.txt](requirements-pi.txt) | Main application dependencies |
+| [requirements-printer.txt](requirements-printer.txt) | Printer environment dependencies |
+
+#### Development History and Experimental Prototypes
+
+Rather than developing the entire system at once, we built
+and tested individual features incrementally. Each iteration
+helped us evaluate a specific aspect of the experience before
+integrating it into the final application.
+
+Earlier implementations are preserved in this repository
+to document our development process. They are not separate
+applications that users need to run when recreating the
+final photobooth.
+
+| File | Development Purpose |
+|---|---|
+| [camera_preview.py](camera_preview.py) | Tested camera input and live preview functionality |
+| [photobooth_test.py](photobooth_test.py) | Explored the initial photobooth interaction |
+| [fortune_booth.py](fortune_booth.py) | Developed the early camera-based interaction |
+| [fortune_booth_auto.py](fortune_booth_auto.py) | Integrated automatic ticket generation and printing |
+| [fortune_booth_sound.py](fortune_booth_sound.py) | Experimented with audio feedback |
+| [fortune_booth_shutter.py](fortune_booth_shutter.py) | Explored synthetic camera shutter sounds |
+| [fortune_booth_real_shutter.py](fortune_booth_real_shutter.py) | Introduced a recorded shutter sound and refined print orientation |
+| [face_detection_test.py](face_detection_test.py) | Independently tested face detection before integration |
+| [fortune_booth_face_detection.py](fortune_booth_face_detection.py) | Integrated face readiness into the photo capture experience |
+| [generate_music.py](generate_music.py) | Explored different musical compositions and moods |
+| [waiting_music_original.wav](waiting_music_original.wav) | Preserved an earlier version of the background music |
+
+These experiments ultimately informed the final integrated
+application, `fortune_booth_music.py`. Preserving the earlier
+versions allows future developers to understand not only how
+the final product works, but also how and why it evolved.
 
 ### Hardware Wiring
 
@@ -229,6 +252,42 @@ The LCD backlight connection should be verified against the physical build befor
 
 I²C address: `0x6F`. The webcam and speaker connect over USB; the printer communicates over BLE.
 
+### Physical Assembly
+
+The final enclosure was constructed using a small decorative
+wooden holiday house. Rather than building a traditional
+photobooth enclosure from scratch, we adapted an existing
+structure to accommodate our electronic components while
+preserving its warm, festive appearance.
+
+| Component | Assembly |
+|---|---|
+| Wooden house | Serves as the main enclosure for the photobooth |
+| Nokia 5110 LCD | Positioned to allow users to view instructions, countdowns and camera previews |
+| Webcam | Positioned toward the user for individual and group photographs |
+| Qwiic button | Mounted behind a window opening, allowing users to press it from outside the house |
+| Raspberry Pi | Housed inside the enclosure and connected to the electronic components |
+| Thermal printer | Positioned to allow printed tickets to be retrieved easily |
+| USB speaker | Provides audible music, countdown and shutter feedback |
+
+The bottom of the wooden house was removed to provide access
+to the internal components during assembly and maintenance.
+
+When assembling the enclosure, ensure that the camera has
+an unobstructed view, the LCD is readable, the button is
+securely mounted and the printer has sufficient clearance
+for paper output and replacement.
+
+One challenge we encountered was securing the physical button.
+Repeated pressing placed pressure on its mounting, highlighting
+the need for a stronger internal support structure in future
+iterations.
+
+**Final Physical Assembly:**
+
+<img width="400" alt="Completed photobooth enclosure" src="https://github.com/user-attachments/assets/0b2152a7-33a4-46ae-92e8-1701d6ccb39d" />
+
+
 ### Raspberry Pi Setup
 
 The development environment used Python 3.11, OpenCV 5.1.0, Pillow, NumPy, YuNet, the Adafruit PCD8544 library, Qwiic Button library, Anthropic API, FunPrint and ALSA.
@@ -241,11 +300,11 @@ sudo apt install -y git python3-venv python3-pip bluez i2c-tools \
   alsa-utils ffmpeg fonts-dejavu-core fonts-dejavu-extra
 ```
 
-On a new Pi, clone the repository into the original project path (use an existing checkout if already present):
+On a new Pi, clone the repository into your Raspberry Pi's home directory and set up the Python environment:
 
 ```bash
-git clone https://github.com/kmkluaymaii/A-Moment-in-Time.git ~/orbit-display
-cd ~/orbit-display
+git clone https://github.com/kmkluaymaii/A-Moment-in-Time.git
+cd A-Moment-in-Time
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-pi.txt
@@ -297,7 +356,7 @@ Never commit a real key. A missing or unsuccessful API request should use the lo
 ### Run the Final Project
 
 ```bash
-cd ~/orbit-display
+cd ~/A-Moment-in-Time
 source .venv/bin/activate
 
 # Preview mode: no physical print
@@ -362,9 +421,11 @@ Run from the local computer, not the Pi's SSH shell:
 ```bash
 mkdir -p ~/Downloads/A-Moment-in-Time-Photos
 rsync -avh --progress \
-  pi@YOUR_PI_ADDRESS:~/orbit-display/fortune_sessions/ \
+  pi@YOUR_PI_ADDRESS:~/A-Moment-in-Time/fortune_sessions/ \
   ~/Downloads/A-Moment-in-Time-Photos/
 ```
+
+Replace `YOUR_PI_ADDRESS` with the IP address or hostname of your Raspberry Pi.
 
 Keep participant photographs and credentials out of the public repository. Verify that `.gitignore` excludes session folders, virtual environments, `.env` files, local logs and runtime ticket counters. Use consented demonstration photos only.
 
@@ -398,7 +459,7 @@ https://github.com/user-attachments/assets/49daca3f-d0eb-46d2-942e-da75fc22a503
 | YuNet readiness | Face detection and readiness demonstrated |
 | Countdown, shutter and music | Integrated state-dependent audio and visual feedback |
 | Ticket generation and fallback | Successfully generated photo strips and fortunes, with local fallbacks during API failures |
-| BLE printer | Successful development tests; intermittent connection failures remained |
+| BLE printer | Successfully printed physical tickets, although intermittent Bluetooth connection failures remained |
 | Local storage and transfer | Photographs and tickets preserved and retrieved |
 
 Testing with participants allowed us to evaluate both technical functionality and usability in real-world settings. Observing first-time users also highlighted opportunities to provide clearer feedback during photo capture and ticket processing.
