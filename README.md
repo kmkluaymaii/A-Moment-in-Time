@@ -78,9 +78,15 @@ Long-running ticket generation and printing are separated from the interface so 
 
 Firstly, we had to decide on a printer. Thermal printing was chosen for its compact size, inexpensive paper and ink-free operation. Its monochrome limitation became part of the aesthetic. We removed the barcode and QR code, refined stars that extended past the border, retained serif typography, added fortunes and ticket numbers, and shortened the layout to conserve paper. Three landscape photos accommodate groups while retaining the classic photo-strip format.
 
+Testing Thermal Printer:
+<img width="3024" height="4032" alt="IMG_2347" src="https://github.com/user-attachments/assets/6244fdfb-03f7-4d8b-8cc7-bfcfbe7969f8" />
+
+
+
 ![Ticket template and illustrative sample](docs/illustrations/ticket-layout.png)
 
 Pillow composes the ticket from a 384 × 1185 px template. Each photo is 336 × 189 px, with x-offset 24, initial y-offset 200 and 7 px gaps. A subtle fortune-text rotation was explored. The printable copy is rotated 180° for bottom-first output; the digital ticket remains upright.
+
 
 ### LCD, button and camera
 
@@ -90,7 +96,12 @@ Fixed initial timing risked capturing before participants were ready. YuNet face
 
 ![Separate LCD preview and saved photograph pipelines](docs/illustrations/image-pipeline.png)
 
+LCD Screen Testing: 
 The original color images are saved without countdown overlays, and LCD rotation does not affect the saved photos.
+<img width="4032" height="3024" alt="IMG_2394" src="https://github.com/user-attachments/assets/951d649f-dc38-42b2-9f69-bb3cbd112cd4" />
+
+Connections: 
+<img width="4032" height="3024" alt="IMG_2393" src="https://github.com/user-attachments/assets/a7d0d74d-3b5f-4009-96ea-f0feb95261ce" />
 
 ### Fortunes and sound
 
@@ -98,10 +109,12 @@ The Anthropic API adds short, varied fortunes without sending participant photos
 
 Synthetic shutter sounds were replaced with a recorded shutter processed using FFmpeg. Three identical countdown cues lead into a louder shutter. We explored the fuller sound of *Little Fortune Teller* and the warmer mood of *Last Train Home*, choosing a refined winter waltz with piano and strings rather than sharp bells. Music pauses during capture to avoid competing with cues; silent mode disables audio.
 
-### Physical enclosure
-<img width="1364" height="1607" alt="IMG_4103" src="https://github.com/user-attachments/assets/3dff4bbc-000c-42aa-b15e-52f1dd7f23a6" />
+https://github.com/user-attachments/assets/c9ee257e-dbfc-483b-8120-8acbd29f3801
 
+
+### Physical enclosure
 We considered a classic suitcase enclosure, a modern box, a fortune-telling design, and a holiday house. We wanted the design to be unique while embracing the warmth and charm of the holiday season, so we ultimately chose the holiday house concept. Its cozy, festive appearance makes the booth feel inviting and memorable, while still keeping the technology simple, compact, and easy to use. However, we kept the "fortune ticket" vibe to our photo booths using the API key, generating different fortunes for our users! Think of it like fortunes for the new year. 
+<img width="1364" height="1607" alt="IMG_4103" src="https://github.com/user-attachments/assets/3dff4bbc-000c-42aa-b15e-52f1dd7f23a6" />
 
 ### Bluetooth and exhibition debugging
 
@@ -114,6 +127,10 @@ The MXW01 advertised with RSSI around −20 dBm, yet direct Bleak connection att
 ### Remote access and privacy
 
 Campus network changes made local SSH unreliable; Tailscale provided remote access and `rsync` enabled photo retrieval. We considered a shared Drive folder but preferred ticket-number-based private distribution to avoid exposing other groups’ photos. Chronological session order may not match actual printed ticket numbers.
+
+### Pre-Enclosure Demo: 
+https://github.com/user-attachments/assets/53993615-cf30-48e2-bba6-0a3032f9bf3c
+
 
 ## 4. Code and Design Archive
 
@@ -377,6 +394,7 @@ We had the most amazing time bringing this project to life, but the experience w
 <img width="3024" height="4032" alt="Device_Image" src="https://github.com/user-attachments/assets/0b2152a7-33a4-46ae-92e8-1701d6ccb39d" />
 <img width="4032" height="3024" alt="Group_test" src="https://github.com/user-attachments/assets/964c5592-c67a-4012-a221-d059bcdb9755" />
 
+https://github.com/user-attachments/assets/059eb3e3-6470-4941-ac22-084c4b23ec38
 
 
 ## 8. Final Reflection
