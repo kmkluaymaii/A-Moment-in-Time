@@ -15,7 +15,16 @@ We designed the photobooth for the end of the semester, when students are prepar
 
 ![Orbit and A Moment in Time concept illustrations](docs/illustrations/concept-evolution.png)
 
-Our original project, **Orbit**, was a desktop companion with voice-controlled tasks, a focus timer, animated expressions, a camera, a button and a Bluetooth lamp. We pivoted to a photobooth because the showcase called for a shared, immediate experience. The new concept reused Orbit’s hardware, avoided reliance on voice recognition in a noisy room, and gave participants a tangible keepsake.
+Our original project, **Orbit**, was a desktop companion with voice-controlled tasks, a focus timer, animated expressions, a camera, a button and a Bluetooth lamp. However, we then had two observations. First, there are no photo booths on Roosevelt Island, despite consistent demand around the holidays for a way to capture moments with friends. Second, the photo booths that do exist across the city are largely undifferentiated: the same frames, the same strips, the same generic templates. There is little variety in theme or point of view. Thus, we shifted to our new project: a small, holiday-themed photobooth designed to be fast, approachable, and distinctive.
+
+The interaction is intentionally minimal:
+- The user presses a single button.
+- The device tracks the user's face and waits until the user is properly framed.
+- A countdown begins.
+- The user captures three poses.
+- A thermal printer produces the photo strip together with a unique fortune generated for that session.
+- The fortune is the differentiating element. Every participant receives the same category of object, but no two tickets are identical.
+- The stated goal of the project was to bring friends and family together. Based on the showcase results documented in Section 6, we consider that goal met.
 
 ### Timeline
 
@@ -49,7 +58,7 @@ Local fortunes replace failed API requests. Photos and generated tickets remain 
 
 ### User experience
 
-![Six illustrated interaction stages: idle, welcome, preview, countdown, fortune generation and ticket](docs/illustrations/user-experience.png)
+<img width="1640" height="1043" alt="IMG_4102" src="https://github.com/user-attachments/assets/79c2cfcd-ca2f-4cab-a9c3-c1b34bbe349a" />
 
 One button press starts the experience. The camera waits for a face before the first countdown, captures three photos with audio and LED cues, and generates a ticket. Music pauses during photography and resumes during processing. The system then returns to idle; errors retain the saved images for recovery.
 
