@@ -83,7 +83,8 @@ https://github.com/user-attachments/assets/53993615-cf30-48e2-bba6-0a3032f9bf3c
 
 Firstly, we had to decide on a printer. Thermal printing was chosen for its compact size, inexpensive paper and ink-free operation. Its monochrome limitation became part of the aesthetic. We removed the barcode and QR code, refined stars that extended past the border, retained serif typography, added fortunes and ticket numbers, and shortened the layout to conserve paper. Three landscape photos accommodate groups while retaining the classic photo-strip format.
 
-Testing Thermal Printer:
+**Testing Thermal Printer:**
+
 <img width="400" height="533" alt="IMG_2347" src="https://github.com/user-attachments/assets/6244fdfb-03f7-4d8b-8cc7-bfcfbe7969f8" />
 
 
@@ -101,11 +102,14 @@ Fixed initial timing risked capturing before participants were ready. YuNet face
 
 <img width="600" alt="Separate LCD preview and saved photograph pipelines" src="docs/illustrations/image-pipeline.png" />
 
-LCD Screen Testing: 
+**LCD Screen Testing:**
 The original color images are saved without countdown overlays, and LCD rotation does not affect the saved photos.
+
 <img width="600" height="450" alt="IMG_2394" src="https://github.com/user-attachments/assets/951d649f-dc38-42b2-9f69-bb3cbd112cd4" />
 
-Fully Connected Circuit: 
+&nbsp;
+
+**Fully Connected Circuit:**
 
 <img width="600" height="450" alt="IMG_2393" src="https://github.com/user-attachments/assets/a7d0d74d-3b5f-4009-96ea-f0feb95261ce" />
 
@@ -120,6 +124,7 @@ https://github.com/user-attachments/assets/c9ee257e-dbfc-483b-8120-8acbd29f3801
 
 ### Physical enclosure
 We considered a classic suitcase enclosure, a modern box, a fortune-telling design, and a holiday house. We wanted the design to be unique while embracing the warmth and charm of the holiday season, so we ultimately chose the holiday house concept. Its cozy, festive appearance makes the booth feel inviting and memorable, while still keeping the technology simple, compact, and easy to use. However, we kept the "fortune ticket" vibe to our photo booths using the API key, generating different fortunes for our users! Think of it like fortunes for the new year. 
+
 <img width="400" height="471" alt="NBMetadataCache" src="https://github.com/user-attachments/assets/497351ed-08fe-4d4f-87b0-56197f831ee7" />
 ### Bluetooth and exhibition debugging
 
