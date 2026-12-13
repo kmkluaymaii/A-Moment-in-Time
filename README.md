@@ -37,8 +37,7 @@ The interaction is intentionally minimal:
 | Dec 4–5 | Ticket design, camera workflow and BLE printer testing |
 | Dec 5–6 | Face detection, audio, automatic ticket generation and assembly |
 | Dec 6–8 | Showcase testing, photo distribution and documentation |
-
-<img width="1838" height="338" alt="Screenshot 2026-12-12 at 7 51 31 PM" src="https://github.com/user-attachments/assets/f779622d-1347-469f-b85a-5d9c15ac1d50" />
+<img width="1838" height="338" alt="Screenshot 2026-12-12 at 7 51 31 PM" src="https://github.com/user-attachments/assets/47ae014b-02de-443c-8ed4-61af9bfe9ea8" />
 
 ### Hardware and software
 
